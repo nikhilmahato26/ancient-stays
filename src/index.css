@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-forest-500/25 text-forest-900;
+  }
+}
+
+@layer components {
+  /* Layout container that matches the editorial reference rhythm */
+  .container-px {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  /* Eyebrow pill used above headings ("Who we are?") */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-forest-200 bg-forest-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest-700;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 focus-visible:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest-600 text-white shadow-leaf hover:bg-forest-700 hover:-translate-y-0.5;
+  }
+
+  .btn-dark {
+    @apply btn bg-charcoal text-white hover:bg-charcoal-soft hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/40 bg-white/10 text-white backdrop-blur-md hover:bg-white/20;
+  }
+
+  .btn-outline {
+    @apply btn border border-charcoal/15 bg-white text-charcoal hover:border-forest-400 hover:text-forest-700;
+  }
+
+  .glass {
+    @apply border border-white/40 bg-white/70 backdrop-blur-xl;
+  }
+
+  .form-input {
+    @apply rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/60 outline-none transition-colors focus:border-forest-400 focus:ring-2 focus:ring-forest-100;
+  }
+
+  .card-soft {
+    @apply rounded-4xl bg-white shadow-card ring-1 ring-charcoal/5;
+  }
+
+  .heading-xl {
+    @apply font-display text-4xl font-semibold leading-[1.05] text-charcoal sm:text-5xl lg:text-6xl;
+  }
+
+  .heading-lg {
+    @apply font-display text-3xl font-semibold leading-tight text-charcoal sm:text-4xl lg:text-[2.85rem];
+  }
+
+  .lead {
+    @apply text-base leading-relaxed text-charcoal-muted sm:text-lg;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Swiper overrides to match brand */
+.swiper-pagination-bullet {
+  background: #c4dba8 !important;
+  opacity: 1 !important;
+}
+.swiper-pagination-bullet-active {
+  background: #6d9e2e !important;
+  width: 22px !important;
+  border-radius: 9999px !important;
+}
